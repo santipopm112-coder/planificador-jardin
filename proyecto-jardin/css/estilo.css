@@ -1,0 +1,452 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: Arial, Helvetica, sans-serif;
+    background: #e8f0e8;
+    overflow: hidden;
+}
+
+.pantalla {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+#pantalla-login {
+    background-image: url('../imagenes/fondo-login.png');
+    background-size: cover;
+    background-position: center;
+    background-repeat: no-repeat;
+}
+
+#pantalla-registro {
+    background-image: url('../imagenes/fondo-login.png');
+    background-size: cover;
+    background-position: center;
+    background-repeat: no-repeat;
+}
+
+#pantalla-recuperar {
+    background-image: url('../imagenes/fondo-login.png');
+    background-size: cover;
+    background-position: center;
+    background-repeat: no-repeat;
+}
+
+#pantalla-proyectos {
+    background: #e8f0e8;
+}
+
+#pantalla-editor {
+    background: #e8f0e8;
+}
+
+.caja-login, .caja-registro, .caja-recuperar {
+    background: rgba(255,255,255,0.95);
+    padding: 30px;
+    border-radius: 12px;
+    width: 350px;
+    box-shadow: 0 4px 12px rgba(0,0,0,0.2);
+    text-align: center;
+}
+
+.logo-svg {
+    margin-bottom: 15px;
+}
+
+input {
+    width: 100%;
+    padding: 10px;
+    margin: 8px 0;
+    border: 1px solid #ccc;
+    border-radius: 6px;
+    font-size: 14px;
+}
+
+button {
+    width: 100%;
+    padding: 10px;
+    background: #2e7d32;
+    color: white;
+    border: none;
+    border-radius: 6px;
+    cursor: pointer;
+    font-size: 14px;
+    margin-top: 8px;
+}
+
+button:hover {
+    background: #1b5e20;
+}
+
+.secundario {
+    background: #757575;
+}
+
+.secundario:hover {
+    background: #616161;
+}
+
+.texto-link {
+    background: none;
+    color: #2e7d32;
+    box-shadow: none;
+    text-decoration: underline;
+}
+
+.texto-link:hover {
+    background: none;
+    color: #1b5e20;
+}
+
+.codigo-grande {
+    font-size: 28px;
+    font-weight: bold;
+    letter-spacing: 4px;
+    background: #f5f5f5;
+    padding: 12px;
+    margin: 15px 0;
+    border-radius: 8px;
+    font-family: monospace;
+}
+
+.barra-superior {
+    position: fixed;
+    top: 0;
+    left: 0;
+    right: 0;
+    height: 60px;
+    background: #2e7d32;
+    color: white;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 0 20px;
+    z-index: 10;
+}
+
+.barra-superior h3 {
+    flex: 1;
+    margin-left: 15px;
+}
+
+.icono-btn {
+    width: auto;
+    background: none;
+    margin: 0 5px;
+    padding: 5px;
+}
+
+.icono-btn:hover {
+    background: rgba(255,255,255,0.2);
+}
+
+.botones-editor {
+    display: flex;
+    gap: 8px;
+}
+
+.lista-proyectos {
+    margin-top: 80px;
+    padding: 20px;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 20px;
+    justify-content: center;
+    max-height: calc(100% - 100px);
+    overflow-y: auto;
+}
+
+.tarjeta-proyecto {
+    background: white;
+    border-radius: 12px;
+    padding: 20px;
+    width: 200px;
+    box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+    text-align: center;
+    cursor: pointer;
+}
+
+.tarjeta-proyecto:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 4px 12px rgba(0,0,0,0.15);
+}
+
+.tarjeta-proyecto h4 {
+    margin-bottom: 10px;
+    color: #2e7d32;
+}
+
+.tarjeta-proyecto p {
+    font-size: 12px;
+    color: #666;
+    margin-top: 10px;
+}
+
+.btn-eliminar-proyecto {
+    background: #d32f2f;
+    padding: 5px;
+    font-size: 12px;
+    margin-top: 12px;
+}
+
+.btn-eliminar-proyecto:hover {
+    background: #b71c1c;
+}
+
+.btn-flotante {
+    position: fixed;
+    bottom: 30px;
+    right: 30px;
+    width: 56px;
+    height: 56px;
+    border-radius: 50%;
+    background: #2e7d32;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 0;
+}
+
+.btn-flotante:hover {
+    background: #1b5e20;
+}
+
+.editor-contenedor {
+    display: flex;
+    margin-top: 60px;
+    height: calc(100% - 60px);
+    overflow: hidden;
+}
+
+.barra-lateral {
+    width: 220px;
+    background: #2c3e2f;
+    border-right: 1px solid #1a2a1c;
+    padding: 15px;
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    overflow-y: auto;
+    position: relative;
+    z-index: 5;
+    flex-shrink: 0;
+    box-shadow: 2px 0 8px rgba(0,0,0,0.1);
+}
+
+.barra-lateral .herramienta {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding: 10px;
+    border-radius: 8px;
+    cursor: pointer;
+    background: #3e4f3e;
+    border: 1px solid #5a6e5a;
+    transition: all 0.2s;
+}
+
+.barra-lateral .herramienta:hover {
+    background: #4a6e4a;
+    transform: translateX(3px);
+}
+
+.barra-lateral .herramienta span {
+    color: white;
+    font-size: 14px;
+}
+
+.figura-preview {
+    width: 30px;
+    height: 30px;
+    background: #a5d6a5;
+}
+
+.cuadrado-preview {
+    width: 30px;
+    height: 30px;
+    background: #a5d6a5;
+}
+
+.circulo-preview {
+    width: 30px;
+    height: 30px;
+    background: #a5d6a5;
+    border-radius: 50%;
+}
+
+.triangulo-preview {
+    width: 0;
+    height: 0;
+    border-left: 15px solid transparent;
+    border-right: 15px solid transparent;
+    border-bottom: 30px solid #a5d6a5;
+    background: none;
+}
+
+.rectangulo-preview {
+    width: 40px;
+    height: 25px;
+    background: #a5d6a5;
+}
+
+#selector-color {
+    width: 100%;
+    height: 40px;
+    border: 1px solid #5a6e5a;
+    border-radius: 8px;
+    cursor: pointer;
+    margin-top: 5px;
+}
+
+#btn-eliminar-elemento {
+    background: #c62828;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    margin-top: 5px;
+}
+
+#btn-eliminar-elemento:hover {
+    background: #b71c1c;
+}
+
+.cuadricula-container {
+    flex: 1;
+    overflow: auto;
+    background: #fafafa;
+    position: relative;
+}
+
+.cuadricula-container::-webkit-scrollbar {
+    width: 12px;
+    height: 12px;
+}
+
+.cuadricula-container::-webkit-scrollbar-track {
+    background: #e0e0e0;
+    border-radius: 6px;
+}
+
+.cuadricula-container::-webkit-scrollbar-thumb {
+    background: #2e7d32;
+    border-radius: 6px;
+}
+
+.cuadricula-container::-webkit-scrollbar-thumb:hover {
+    background: #1b5e20;
+}
+
+.cuadricula {
+    width: 3000px;
+    height: 3000px;
+    background-image: 
+        linear-gradient(#ccc 1px, transparent 1px),
+        linear-gradient(90deg, #ccc 1px, transparent 1px);
+    background-size: 40px 40px;
+    position: relative;
+}
+
+.elemento-editor {
+    position: absolute;
+    cursor: move;
+    user-select: none;
+}
+
+.elemento-editor.seleccionado {
+    outline: 2px solid #ff9800;
+    outline-offset: 2px;
+}
+
+.etiqueta-figura {
+    position: absolute;
+    bottom: -22px;
+    left: 0;
+    font-size: 11px;
+    background: rgba(0,0,0,0.7);
+    color: white;
+    padding: 2px 6px;
+    border-radius: 4px;
+    white-space: nowrap;
+    cursor: text;
+}
+
+.caja-texto-editor {
+    position: absolute;
+    background: white;
+    border: 1px solid #aaa;
+    padding: 4px 8px;
+    min-width: 100px;
+    font-size: 14px;
+    cursor: move;
+    box-shadow: 0 1px 3px rgba(0,0,0,0.2);
+}
+
+.caja-texto-editor.seleccionado {
+    outline: 2px solid #ff9800;
+    outline-offset: 2px;
+}
+
+.figura-cuadrado {
+    width: 60px;
+    height: 60px;
+}
+
+.figura-circulo {
+    width: 60px;
+    height: 60px;
+    border-radius: 50%;
+}
+
+.figura-triangulo {
+    width: 0;
+    height: 0;
+    border-left: 30px solid transparent;
+    border-right: 30px solid transparent;
+    border-bottom: 60px solid;
+}
+
+.figura-rectangulo {
+    width: 80px;
+    height: 50px;
+}
+
+.btn-perfil {
+    position: fixed;
+    bottom: 100px;
+    right: 30px;
+    width: 48px;
+    height: 48px;
+    border-radius: 50%;
+    background: #2e7d32;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 0;
+    cursor: pointer;
+    z-index: 100;
+    box-shadow: 0 2px 8px rgba(0,0,0,0.2);
+}
+
+.btn-perfil:hover {
+    background: #1b5e20;
+}
+
+/* FORZAR FONDO DE RECUPERAR CONTRASEÑA */
+#pantalla-recuperar {
+    background-image: url('../imagenes/fondo-login.png') !important;
+    background-size: cover !important;
+    background-position: center !important;
+    background-repeat: no-repeat !important;
+    background-color: transparent !important;
+}
